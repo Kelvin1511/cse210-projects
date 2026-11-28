@@ -6,8 +6,8 @@ using System.IO;
 // 1. Non-repeating random selection: ReflectingActivity and ListingActivity track unused
 //    prompts and questions so none are repeated until all items in the list have been used
 //    during the session, then automatically refill.
-// 2. Session activity log: The program records each completed activity and its duration in
-//    a local log file (mindfulness_log.txt) and displays a summary option from the main menu.
+// 2. Session activity log: The program records each completed activity in a local log file
+//    (mindfulness_log.txt) and displays a session summary and history log from the menu.
 
 class Program
 {
@@ -33,28 +33,28 @@ class Program
             Console.WriteLine("  4. View activity log");
             Console.WriteLine("  5. Quit");
             Console.Write("Select a choice from the menu: ");
-            choice = Console.ReadLine();
+            choice = Console.ReadLine() ?? "";
 
             if (choice == "1")
             {
                 BreathingActivity breathing = new BreathingActivity();
                 breathing.Run();
                 sessionCounts["Breathing"]++;
-                LogActivity("Breathing", breathing.GetDuration());
+                LogActivity("Breathing");
             }
             else if (choice == "2")
             {
                 ReflectingActivity reflecting = new ReflectingActivity();
                 reflecting.Run();
                 sessionCounts["Reflecting"]++;
-                LogActivity("Reflecting", reflecting.GetDuration());
+                LogActivity("Reflecting");
             }
             else if (choice == "3")
             {
                 ListingActivity listing = new ListingActivity();
                 listing.Run();
                 sessionCounts["Listing"]++;
-                LogActivity("Listing", listing.GetDuration());
+                LogActivity("Listing");
             }
             else if (choice == "4")
             {
@@ -67,9 +67,9 @@ class Program
         }
     }
 
-    private static void LogActivity(string activityName, int durationSeconds)
+    private static void LogActivity(string activityName)
     {
-        string entry = $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} | {activityName} | {durationSeconds}s";
+        string entry = $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} | {activityName}";
         File.AppendAllLines(_logFilePath, new List<string> { entry });
     }
 
